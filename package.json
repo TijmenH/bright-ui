@@ -1,0 +1,50 @@
+{
+  "name": "bright-elements",
+  "version": "0.0.0",
+  "description": "An accessible, white-label Web Component UI library.",
+  "type": "module",
+  "files": [
+    "dist",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "keywords": [
+    "web-components",
+    "design-system",
+    "ui-library",
+    "accessible",
+    "wcag"
+  ],
+  "author": "Tijmen Helder",
+  "license": "MIT",
+  "dependencies": {
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "packageManager": "npm@10.8.2",
+  "publishConfig": {
+    "access": "public"
+  }
+}
